@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sigilo Sex Shop – UX Red & Black</title>
+
+<style>
+:root {
+  --bg: #0b0b0b;
+  --bg-light: #141414;
+  --primary: #e10600;
+  --accent: #ff1a1a;
+  --text: #f5f5f5;
+  --muted: #a0a0a0;
+  --card: #1a1a1a;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* HEADER */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: rgba(0,0,0,.95);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid #222;
+}
+
+.header-container {
+  max-width: 1200px;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 15px;
+}
+
+.logo {
+  font-size: 1.6rem;
+  font-weight: bold;
+  color: var(--primary);
+  letter-spacing: 2px;
+}
+
+.search {
+  flex: 1;
+}
+
+.search input {
+  width: 100%;
+  padding: 12px 18px;
+  border-radius: 25px;
+  border: none;
+  outline: none;
+  background: var(--bg-light);
+  color: var(--text);
+}
+
+.icons {
+  display: flex;
+  gap: 15px;
+  font-size: 1.3rem;
+  cursor: pointer;
+}
+
+/* MENU */
+nav {
+  background: var(--bg-light);
+}
+
+.menu {
+  max-width: 1200px;
+  margin: auto;
+  display: flex;
+  justify-content: space-around;
+  padding: 12px;
+  font-size: .95rem;
+}
+
+.menu a {
+  color: var(--text);
+  text-decoration: none;
+  opacity: .85;
+  position: relative;
+}
+
+.menu a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -5px;
+  width: 0;
+  height: 2px;
+  background: var(--primary);
+  transition: .3s;
+}
+
+.menu a:hover::after {
+  width: 100%;
+}
+
+/* HERO */
+.hero {
+  background: linear-gradient(135deg, #1a0000, #000);
+  padding: 90px 20px;
+}
+
+.hero-content {
+  max-width: 1200px;
+  margin: auto;
+}
+
+.hero h1 {
+  font-size: 3rem;
+  margin-bottom: 15px;
+  color: #fff;
+}
+
+.hero p {
+  max-width: 500px;
+  color: var(--muted);
+  margin-bottom: 30px;
+}
+
+.hero button {
+  padding: 14px 32px;
+  border-radius: 30px;
+  border: none;
+  background: var(--primary);
+  color: white;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: .3s;
+}
+
+.hero button:hover {
+  background: var(--accent);
+  transform: scale(1.05);
+}
+
+/* TRUST BAR */
+.trust {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px,1fr));
+  gap: 15px;
+  max-width: 1200px;
+  margin: 50px auto;
+  padding: 0 20px;
+}
+
+.trust div {
+  background: var(--card);
+  padding: 25px;
+  border-radius: 18px;
+  text-align: center;
+  font-size: .9rem;
+  border: 1px solid #2a2a2a;
+}
+
+/* SECTIONS */
+.section {
+  max-width: 1200px;
+  margin: 70px auto;
+  padding: 0 20px;
+}
+
+.section h2 {
+  margin-bottom: 30px;
+  font-size: 1.8rem;
+}
+
+/* CATEGORIES */
+.categories {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px,1fr));
+  gap: 20px;
+}
+
+.category {
+  background: var(--card);
+  padding: 35px;
+  border-radius: 22px;
+  text-align: center;
+  cursor: pointer;
+  transition: .3s;
+  border: 1px solid #2a2a2a;
+}
+
+.category:hover {
+  transform: translateY(-8px);
+  border-color: var(--primary);
+}
+
+/* PRODUCTS */
+.products {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px,1fr));
+  gap: 20px;
+}
+
+.product {
+  background: var(--card);
+  padding: 22px;
+  border-radius: 22px;
+  border: 1px solid #2a2a2a;
+}
+
+.product img {
+  width: 100%;
+  border-radius: 15px;
+  margin-bottom: 12px;
+}
+
+.product strong {
+  display: block;
+  margin: 8px 0;
+}
+
+.product button {
+  width: 100%;
+  padding: 12px;
+  border-radius: 25px;
+  border: none;
+  background: var(--primary);
+  color: white;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.product button:hover {
+  background: var(--accent);
+}
+
+/* FOOTER */
+footer {
+  background: #000;
+  padding: 45px 20px;
+  text-align: center;
+  color: var(--muted);
+  font-size: .85rem;
+  border-top: 1px solid #1a1a1a;
+}
+
+/* MOBILE */
+@media(max-width: 768px) {
+  .hero h1 {
+    font-size: 2.2rem;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="header-container">
+    <div class="logo">SIGILO</div>
+    <div class="search">
+      <input type="text" placeholder="O que você procura hoje?">
+    </div>
+    <div class="icons">❤️ 🛒 👤</div>
+  </div>
+
+  <nav>
+    <div class="menu">
+      <a href="#">Para Você</a>
+      <a href="#">Para Casal</a>
+      <a href="#">Bem-estar</a>
+      <a href="#">Acessórios</a>
+      <a href="#">Fantasias</a>
+      <a href="#">Ofertas 🔥</a>
+    </div>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-content">
+    <h1>Desejo, prazer e total discrição</h1>
+    <p>Produtos selecionados para intensificar experiências, com entrega segura e sigilosa.</p>
+    <button>Ver Ofertas</button>
+  </div>
+</section>
+
+<section class="trust">
+  <div>🚚 Entrega 100% discreta</div>
+  <div>🔐 Pagamento seguro</div>
+  <div>💬 Atendimento anônimo</div>
+  <div>⭐ Avaliações reais</div>
+</section>
+
+<section class="section">
+  <h2>Categorias em Destaque</h2>
+  <div class="categories">
+    <div class="category">Vibradores</div>
+    <div class="category">Para Casal</div>
+    <div class="category">Lubrificantes</div>
+    <div class="category">Fantasias</div>
+    <div class="category">Kits Sensuais</div>
+    <div class="category">Masturbadores</div>
+  </div>
+</section>
+
+<section class="section">
+  <h2>Mais Vendidos</h2>
+  <div class="products">
+    <div class="product">
+      <img src="https://via.placeholder.com/300x300?text=Produto+1">
+      <p>Produto Premium</p>
+      <strong>R$ 199,90</strong>
+      <button>Comprar</button>
+    </div>
+
+    <div class="product">
+      <img src="https://via.placeholder.com/300x300?text=Produto+2">
+      <p>Produto Sensual</p>
+      <strong>R$ 149,90</strong>
+      <button>Comprar</button>
+    </div>
+
+    <div class="product">
+      <img src="https://via.placeholder.com/300x300?text=Produto+3">
+      <p>Produto Casal</p>
+      <strong>R$ 229,90</strong>
+      <button>Comprar</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Compra segura • Privacidade garantida • © 2026 Sigilo Sex Shop
+</footer>
+
+</body>
+</html>
